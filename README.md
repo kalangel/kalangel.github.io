@@ -62,6 +62,11 @@ Sie werden erst erzeugt, wenn die Zeile in Sichtweite kommt (`IntersectionObserv
 4. Nach dem Merge unter **Settings → Pages → Custom domain** `polinkevych.is-a.dev`
    eintragen und *Enforce HTTPS* aktivieren. Vorher nicht — sonst 404.
 
+> Absichtlich **keine** `CNAME`-Datei im Repo: GitHub Pages würde die Domain sofort
+> als Custom Domain setzen und `kalangel.github.io/<repo>/` auf die noch tote
+> Subdomain umleiten — genau die URL, die der is-a.dev-PR als Beleg braucht.
+> GitHub legt `CNAME` in Schritt 4 selbst an.
+
 Optionale Domain-Verifizierung: GitHub → Settings → Pages → *Add a domain* liefert
 einen Hostnamen und einen TXT-Wert. Dafür eine zweite Datei
 `domains/<hostname>.polinkevych.json` im Fork anlegen:
@@ -73,10 +78,10 @@ einen Hostnamen und einen TXT-Wert. Dafür eine zweite Datei
 }
 ```
 
-Die Datei `CNAME` im Repo enthält bereits `polinkevych.is-a.dev`.
-**Wird eine andere Subdomain registriert, müssen mitgeändert werden:** `CNAME`,
-`robots.txt`, `sitemap.xml` sowie `<link rel="canonical">` und die `og:`-URLs in
-`index.html` / `datenschutz.html`.
+Als Domain ist überall `polinkevych.is-a.dev` hinterlegt.
+**Wird eine andere Subdomain registriert, müssen mitgeändert werden:** `robots.txt`,
+`sitemap.xml`, der Dateiname von `deploy/polinkevych.json` sowie
+`<link rel="canonical">` und die `og:`-URLs in `index.html` / `datenschutz.html`.
 
 ## Noch offen
 
