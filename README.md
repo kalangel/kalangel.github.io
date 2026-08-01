@@ -1,0 +1,85 @@
+# Kyrylo Polinkevych — Frontend Resume
+
+Statische Website (Lebenslauf / Portfolio). Kein Build-Schritt, keine Abhängigkeiten:
+HTML, CSS und Vanilla-JS liegen so im Repo, wie sie ausgeliefert werden.
+
+Umsetzung des Claude-Design-Prototyps `Resume.dc.html` (Design-System „Modernist").
+
+## Struktur
+
+```
+index.html            Startseite (Hero, Kenntnisse, Projekte, Werdegang, Kontakt)
+datenschutz.html      Datenschutzerklärung (DSGVO)
+404.html              Fehlerseite
+assets/
+  css/main.css        Alle Styles der Startseite + @font-face
+  css/legal.css       Styles der Rechtsseite (Systemschriften)
+  js/app.js           Sprachumschaltung DE/RU, Scroll-Spy, Reveal, Lazy-Previews
+  js/mindmap.js       Canvas-Mindmap im Bereich „Kenntnisse"
+  fonts/*.woff2       Archivo (Latin) + Inter (Kyrillisch), self-hosted
+  img/                Porträt (webp/jpg), Favicon, OG-Bild
+CNAME                 Domain für GitHub Pages
+robots.txt sitemap.xml .nojekyll
+```
+
+## Lokal ansehen
+
+Die Seite braucht einen HTTP-Server (Schriften und `file://` vertragen sich nicht):
+
+```bash
+npx serve .
+# oder
+python -m http.server 8080
+```
+
+## Sprachen
+
+Deutsch steht direkt im HTML — die Seite ist ohne JavaScript vollständig lesbar und
+für Suchmaschinen indexierbar. Russisch liegt in `data-ru` bzw. `data-ru-title` /
+`data-ru-alt` / `data-ru-aria-label` am jeweiligen Element und wird von `app.js`
+eingetauscht. Die Wahl landet im `localStorage`; `?lang=ru` erzwingt sie per URL.
+
+**Neuen Text ergänzen:** deutsches Wort ins Element schreiben, russisches als
+`data-ru="…"` daneben. Mehr ist nicht nötig.
+
+## Live-Vorschauen
+
+Die fünf Projektkacheln betten die echten Websites als `iframe` ein (skaliert auf 25 %).
+Sie werden erst erzeugt, wenn die Zeile in Sichtweite kommt (`IntersectionObserver`,
+600 px Vorlauf) — sonst würden beim ersten Paint fünf fremde Seiten geladen.
+
+## Deployment: GitHub Pages + is-a.dev
+
+1. Repo auf GitHub anlegen und den Inhalt dieses Ordners pushen (der Ordnerinhalt
+   gehört in die **Repo-Wurzel**, nicht in einen Unterordner).
+2. **Settings → Pages → Source: Deploy from a branch**, Branch `main`, Ordner `/ (root)`.
+   Warten, bis `https://kalangel.github.io/<repo>/` wirklich lädt.
+3. Subdomain bei is-a.dev registrieren: Fork von
+   [`is-a-dev/register`](https://github.com/is-a-dev/register), darin
+   `domains/polinkevych.json` anlegen — Inhalt exakt wie `deploy/polinkevych.json`
+   in diesem Repo. Dann Pull Request stellen und die PR-Vorlage vollständig
+   ausfüllen (Link zur Seite + Screenshot; unvollständige PRs werden geschlossen).
+4. Nach dem Merge unter **Settings → Pages → Custom domain** `polinkevych.is-a.dev`
+   eintragen und *Enforce HTTPS* aktivieren. Vorher nicht — sonst 404.
+
+Optionale Domain-Verifizierung: GitHub → Settings → Pages → *Add a domain* liefert
+einen Hostnamen und einen TXT-Wert. Dafür eine zweite Datei
+`domains/<hostname>.polinkevych.json` im Fork anlegen:
+
+```json
+{
+    "owner": { "username": "kalangel", "email": "bumkirik@gmail.com" },
+    "records": { "TXT": "<verification-string>" }
+}
+```
+
+Die Datei `CNAME` im Repo enthält bereits `polinkevych.is-a.dev`.
+**Wird eine andere Subdomain registriert, müssen mitgeändert werden:** `CNAME`,
+`robots.txt`, `sitemap.xml` sowie `<link rel="canonical">` und die `og:`-URLs in
+`index.html` / `datenschutz.html`.
+
+## Noch offen
+
+- `index.html`: LinkedIn verweist auf `https://www.linkedin.com/` — echtes Profil eintragen.
+- `datenschutz.html`: Als Hoster ist GitHub Pages benannt. Läuft die Seite woanders
+  (Vercel, Netlify, Cloudflare Pages), muss Abschnitt 2 angepasst werden.
