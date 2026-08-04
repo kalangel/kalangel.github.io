@@ -1,9 +1,7 @@
 # Kyrylo Polinkevych — Frontend Resume
 
-Statische Website (Lebenslauf / Portfolio). Kein Build-Schritt, keine Abhängigkeiten:
-HTML, CSS und Vanilla-JS liegen so im Repo, wie sie ausgeliefert werden.
-
-Umsetzung des Claude-Design-Prototyps `Resume.dc.html` (Design-System „Modernist").
+Statische Website (Lebenslauf / Portfolio). Kein Build-Schritt: HTML, CSS und
+Vanilla-JS liegen so im Repo, wie sie ausgeliefert werden. Design-System „Modernist".
 
 ## Struktur
 
@@ -27,6 +25,8 @@ robots.txt sitemap.xml .nojekyll
 Die Seite braucht einen HTTP-Server (Schriften und `file://` vertragen sich nicht):
 
 ```bash
+npm install && npm run dev
+# oder
 npx serve .
 # oder
 python -m http.server 8080
