@@ -7,14 +7,14 @@
 <meta name="description" content="Frontend-Entwickler in Thannhausen (DE). React, TypeScript, Next.js. Fünf live umgesetzte Web-Auftritte — jede Vorschau ist die echte Seite. Sofort verfügbar in DE / EU.">
 <meta name="author" content="Kyrylo Polinkevych">
 <meta name="theme-color" content="#a9ba3c">
-<link rel="canonical" href="https://polinkevych.is-a.dev/">
+<link rel="canonical" href="https://kalangel.github.io/">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Kyrylo Polinkevych — Frontend-Entwickler">
 <meta property="og:description" content="React · TypeScript · Next.js. Fünf live umgesetzte Web-Auftritte. Sofort verfügbar in DE / EU.">
-<meta property="og:url" content="https://polinkevych.is-a.dev/">
-<meta property="og:image" content="https://polinkevych.is-a.dev/assets/img/og.jpg">
+<meta property="og:url" content="https://kalangel.github.io/">
+<meta property="og:image" content="https://kalangel.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -35,7 +35,7 @@
       <span class="brand-name">Polinkevych</span>
       <span class="brand-role">frontend</span>
     </a>
-    <nav class="site-nav" aria-label="Hauptnavigation" data-ru-aria-label="Основная навигация">
+    <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation" data-ru-aria-label="Основная навигация">
       <a class="lnk nav-link" href="#kenntnisse" data-ru="Навыки">Kenntnisse</a>
       <a class="lnk nav-link" href="#projekte" data-ru="Проекты">Projekte</a>
       <a class="lnk nav-link" href="#erfahrung" data-ru="Опыт работы">Berufserfahrung</a>
@@ -45,6 +45,11 @@
         <button type="button" class="lang-btn btn-out" data-lang="ru" aria-pressed="false">RU</button>
       </span>
     </nav>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menü" data-ru-aria-label="Меню">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
   </div>
 </header>
 
@@ -52,23 +57,23 @@
 
   <aside class="spine" aria-hidden="true">
     <div class="spine-dots">
-      <a class="spine-dot is-active" style="--i:0" href="#main" data-spine="intro">
+      <a class="spine-dot is-active" style="--i:0" href="#main" data-spine="intro" tabindex="-1">
         <span class="spine-dot-core"></span>
         <span class="spine-tip" data-ru="Старт">Start</span>
       </a>
-      <a class="spine-dot" style="--i:1" href="#kenntnisse" data-spine="kenntnisse">
+      <a class="spine-dot" style="--i:1" href="#kenntnisse" data-spine="kenntnisse" tabindex="-1">
         <span class="spine-dot-core"></span>
         <span class="spine-tip" data-ru="Навыки">Kenntnisse</span>
       </a>
-      <a class="spine-dot" style="--i:2" href="#projekte" data-spine="projekte">
+      <a class="spine-dot" style="--i:2" href="#projekte" data-spine="projekte" tabindex="-1">
         <span class="spine-dot-core"></span>
         <span class="spine-tip" data-ru="Проекты">Projekte</span>
       </a>
-      <a class="spine-dot" style="--i:3" href="#erfahrung" data-spine="erfahrung">
+      <a class="spine-dot" style="--i:3" href="#erfahrung" data-spine="erfahrung" tabindex="-1">
         <span class="spine-dot-core"></span>
         <span class="spine-tip" data-ru="Опыт работы">Berufserfahrung</span>
       </a>
-      <a class="spine-dot" style="--i:4" href="#kontakt" data-spine="kontakt">
+      <a class="spine-dot" style="--i:4" href="#kontakt" data-spine="kontakt" tabindex="-1">
         <span class="spine-dot-core"></span>
         <span class="spine-tip" data-ru="Контакт">Kontakt</span>
       </a>
@@ -379,7 +384,7 @@
   "@type": "Person",
   "name": "Kyrylo Polinkevych",
   "jobTitle": "Frontend-Entwickler",
-  "url": "https://polinkevych.is-a.dev/",
+  "url": "https://kalangel.github.io/",
   "email": "mailto:bumkirik@gmail.com",
   "telephone": "+4915224010029",
   "address": { "@type": "PostalAddress", "postalCode": "86470", "addressLocality": "Thannhausen", "addressCountry": "DE" },

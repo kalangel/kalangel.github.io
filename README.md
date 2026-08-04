@@ -78,10 +78,13 @@ einen Hostnamen und einen TXT-Wert. Dafür eine zweite Datei
 }
 ```
 
-Als Domain ist überall `polinkevych.is-a.dev` hinterlegt.
-**Wird eine andere Subdomain registriert, müssen mitgeändert werden:** `robots.txt`,
-`sitemap.xml`, der Dateiname von `deploy/polinkevych.json` sowie
-`<link rel="canonical">` und die `og:`-URLs in `index.html` / `datenschutz.html`.
+**Solange die is-a.dev-Subdomain noch nicht live ist**, zeigen `robots.txt`,
+`sitemap.xml`, `<link rel="canonical">`, die `og:`-URLs und das JSON-LD in
+`index.html` / `datenschutz.html` übergangsweise auf `https://kalangel.github.io/` —
+das ist aktuell die einzige echte, erreichbare URL der Seite. Sobald der
+is-a.dev-PR gemergt und die Custom Domain unter Settings → Pages eingetragen ist,
+müssen dieselben Stellen auf `polinkevych.is-a.dev` umgestellt werden (plus der
+Dateiname von `deploy/polinkevych.json`, falls eine andere Subdomain registriert wird).
 
 ## Noch offen
 

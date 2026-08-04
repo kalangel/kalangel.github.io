@@ -96,6 +96,27 @@
     btn.addEventListener('click', function () { applyLang(btn.getAttribute('data-lang')); });
   });
 
+  /* ------------------------------------------------------- Mobile-Menü */
+  var siteHeader = document.querySelector('.site-header');
+  var navToggle = document.querySelector('.nav-toggle');
+  var siteNav = document.getElementById('site-nav');
+  if (siteHeader && navToggle && siteNav) {
+    var closeNav = function () {
+      siteHeader.classList.remove('is-nav-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    };
+    navToggle.addEventListener('click', function () {
+      var open = siteHeader.classList.toggle('is-nav-open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+    siteNav.querySelectorAll('.nav-link').forEach(function (link) {
+      link.addEventListener('click', closeNav);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeNav();
+    });
+  }
+
   var stored = null;
   try { stored = localStorage.getItem('kp-lang'); } catch (e) { /* Privatmodus */ }
   var fromQuery = new URLSearchParams(window.location.search).get('lang');
